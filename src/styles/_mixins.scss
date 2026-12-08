@@ -1,0 +1,18 @@
+@use "sass:map";
+@use "./variables" as *;
+
+@mixin mq($key) {
+	@if not map.has-key($breakpoints, $key) {
+		@error "Unknown breakpoint: #{$key}";
+	}
+
+	@media screen and (min-width: map.get($breakpoints, $key)) {
+		@content;
+	}
+}
+
+@mixin retina {
+	@media (min-resolution: 2dppx) {
+		@content;
+	}
+}
