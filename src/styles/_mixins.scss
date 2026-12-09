@@ -16,3 +16,32 @@
 		@content;
 	}
 }
+
+@mixin container {
+	width: 100%;
+	margin: 0 auto;
+	max-width: map.get($breakpoints, mobile);
+	padding-inline: map.get($container-paddings, mobile);
+
+	@include mq(tablet) {
+		max-width: map.get($breakpoints, tablet);
+		padding-inline: map.get($container-paddings, tablet);
+	}
+
+	@include mq(desktop) {
+		max-width: map.get($breakpoints, desktop);
+	}
+}
+
+@mixin visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	border: 0;
+	overflow: hidden;
+	clip-path: inset(100%);
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
