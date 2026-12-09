@@ -34,6 +34,7 @@
 
 	@include mq(desktop) {
 		max-width: map.get($breakpoints, desktop);
+		padding-inline: map.get($container-paddings, desktop);
 	}
 }
 
