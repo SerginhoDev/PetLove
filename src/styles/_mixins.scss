@@ -1,4 +1,8 @@
 @use "sass:map";
+@use "sass:list";
+@use "sass:meta";
+@use "sass:math";
+
 @use "./variables" as *;
 
 @mixin mq($key) {
@@ -12,7 +16,7 @@
 }
 
 @mixin retina {
-	@media (min-resolution: 2dppx) {
+	@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
 		@content;
 	}
 }
@@ -44,4 +48,18 @@
 	clip-path: inset(100%);
 	clip: rect(0 0 0 0);
 	white-space: nowrap;
+}
+
+@mixin transition($properties, $duration: $transition-duration, $timing-function: $transition-timing-function) {
+	@if meta.type-of($duration) != "number" or math.unit($duration) != "ms" {
+		@error "transition: The duration must be specified in ms, for example, 300ms. Result: `#{$duration}`.";
+	}
+
+	$result: ();
+
+	@each $property in $properties {
+		$result: list.append($result, $property $duration $timing-function, $separator: comma);
+	}
+
+	transition: $result;
 }

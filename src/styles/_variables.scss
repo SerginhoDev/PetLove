@@ -10,6 +10,9 @@ $container-paddings: (
 	desktop: 32px,
 );
 
+$transition-duration: 250ms;
+$transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
 $fw-medium: 500;
 $fw-semibold: 600;
 $fw-bold: 700;
